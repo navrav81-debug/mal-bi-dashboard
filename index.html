@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mal — Enterprise BI Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+        <rect x="4" y="4" width="24" height="24" rx="6"/>
+        <path d="M10 12h12M10 16h8M10 20h12" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Mal <span class="brand-sub">BI</span></span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-view="executive">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Executive Dashboard
+      </button>
+      <button class="nav-item" data-view="credit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Credit & Lending
+      </button>
+      <button class="nav-item" data-view="conflict">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Metric Conflict Resolution
+      </button>
+      <button class="nav-item" data-view="dictionary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        KPI Dictionary
+      </button>
+      <button class="nav-item" data-view="self-service">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        Self-Service Portal
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="data-badge">
+        <span class="badge-dot"></span>
+        <span class="badge-text">Synthetic Data</span>
+      </div>
+      <p class="footer-note">Mal Enterprise BI Foundation<br>v1.0 — Aug 2025</p>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+    <!-- ===== EXECUTIVE DASHBOARD ===== -->
+    <section class="view active" id="view-executive">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Executive Dashboard</h1>
+          <p class="view-subtitle">Cross-domain KPIs across Credit, Finance, and Product — <span id="latest-month-label"></span></p>
+        </div>
+        <div class="header-actions">
+          <span class="data-tag">12-month trend</span>
+          <span class="data-tag certified-tag">Certified Metrics</span>
+        </div>
+      </div>
+
+      <!-- KPI Cards Row 1 -->
+      <div class="kpi-grid">
+        <div class="kpi-card" id="kpi-active-customers">
+          <div class="kpi-header">
+            <span class="kpi-label">Active Customers</span>
+            <span class="kpi-badge certified">Certified</span>
+          </div>
+          <div class="kpi-value" id="kpi-ac-val">—</div>
+          <div class="kpi-delta" id="kpi-ac-delta"></div>
+          <div class="kpi-owner">Product</div>
+        </div>
+        <div class="kpi-card" id="kpi-approval-rate">
+          <div class="kpi-header">
+            <span class="kpi-label">Credit Approval Rate</span>
+            <span class="kpi-badge certified">Certified</span>
+          </div>
+          <div class="kpi-value" id="kpi-ar-val">—</div>
+          <div class="kpi-delta" id="kpi-ar-delta"></div>
+          <div class="kpi-owner">Credit & Lending</div>
+        </div>
+        <div class="kpi-card" id="kpi-gross-portfolio">
+          <div class="kpi-header">
+            <span class="kpi-label">Gross Loan Portfolio</span>
+            <span class="kpi-badge certified">Certified</span>
+          </div>
+          <div class="kpi-value" id="kpi-gp-val">—</div>
+          <div class="kpi-delta" id="kpi-gp-delta"></div>
+          <div class="kpi-owner">Credit & Lending</div>
+        </div>
+        <div class="kpi-card" id="kpi-net-revenue">
+          <div class="kpi-header">
+            <span class="kpi-label">Net Revenue</span>
+            <span class="kpi-badge certified">Certified</span>
+          </div>
+          <div class="kpi-value" id="kpi-nr-val">—</div>
+          <div class="kpi-delta" id="kpi-nr-delta"></div>
+          <div class="kpi-owner">Finance</div>
+        </div>
+      </div>
+
+      <!-- KPI Cards Row 2 -->
+      <div class="kpi-grid">
+        <div class="kpi-card" id="kpi-payment-volume">
+          <div class="kpi-header">
+            <span class="kpi-label">Payment Transaction Volume</span>
+            <span class="kpi-badge certified">Certified</span>
+          </div>
+          <div class="kpi-value" id="kpi-pv-val">—</div>
+          <div class="kpi-delta" id="kpi-pv-delta"></div>
+          <div class="kpi-owner">Product (Payments)</div>
+        </div>
+        <div class="kpi-card" id="kpi-savings-aum">
+          <div class="kpi-header">
+            <span class="kpi-label">Savings AUM</span>
+            <span class="kpi-badge certified">Certified</span>
+          </div>
+          <div class="kpi-value" id="kpi-sa-val">—</div>
+          <div class="kpi-delta" id="kpi-sa-delta"></div>
+          <div class="kpi-owner">Product (Savings)</div>
+        </div>
+        <div class="kpi-card" id="kpi-npl">
+          <div class="kpi-header">
+            <span class="kpi-label">Non-Performing Loan Ratio</span>
+            <span class="kpi-badge certified">Certified</span>
+          </div>
+          <div class="kpi-value" id="kpi-npl-val">—</div>
+          <div class="kpi-delta" id="kpi-npl-delta"></div>
+          <div class="kpi-owner">Credit & Lending</div>
+        </div>
+        <div class="kpi-card" id="kpi-payment-success">
+          <div class="kpi-header">
+            <span class="kpi-label">Payment Success Rate</span>
+            <span class="kpi-badge certified">Certified</span>
+          </div>
+          <div class="kpi-value" id="kpi-ps-val">—</div>
+          <div class="kpi-delta" id="kpi-ps-delta"></div>
+          <div class="kpi-owner">Product (Payments)</div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="chart-grid">
+        <div class="chart-card chart-wide">
+          <div class="chart-header">
+            <h3>Net Revenue Trend</h3>
+            <span class="chart-badge">Monthly</span>
+          </div>
+          <div class="chart-body"><canvas id="chart-revenue-trend"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Active Customers by Domain Definition</h3>
+            <span class="chart-badge">Latest Month</span>
+          </div>
+          <div class="chart-body"><canvas id="chart-active-comparison"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Payment Volume vs Savings AUM</h3>
+            <span class="chart-badge">Monthly</span>
+          </div>
+          <div class="chart-body"><canvas id="chart-payment-savings"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Gross Loan Portfolio Growth</h3>
+            <span class="chart-badge">Monthly</span>
+          </div>
+          <div class="chart-body"><canvas id="chart-portfolio-growth"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Customer Growth</h3>
+            <span class="chart-badge">Cumulative</span>
+          </div>
+          <div class="chart-body"><canvas id="chart-customer-growth"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CREDIT & LENDING DASHBOARD ===== -->
+    <section class="view" id="view-credit">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Credit & Lending Domain Dashboard</h1>
+          <p class="view-subtitle">Approval funnel, portfolio quality, and risk indicators</p>
+        </div>
+        <div class="header-actions">
+          <span class="data-tag">Domain: Credit & Lending</span>
+        </div>
+      </div>
+
+      <!-- Approval Funnel -->
+      <div class="chart-card chart-full">
+        <div class="chart-header">
+          <h3>Credit Application Funnel</h3>
+          <span class="chart-badge">All-time</span>
+        </div>
+        <div class="funnel-container" id="funnel-container"></div>
+      </div>
+
+      <!-- Credit KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Disbursed</span>
+            <span class="kpi-badge certified">Certified</span>
+          </div>
+          <div class="kpi-value" id="kpi-disbursed-val">—</div>
+          <div class="kpi-owner">Credit & Lending</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Average Ticket Size</span>
+            <span class="kpi-badge certified">Certified</span>
+          </div>
+          <div class="kpi-value" id="kpi-ticket-val">—</div>
+          <div class="kpi-owner">Credit & Lending</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">PAR30</span>
+            <span class="kpi-badge certified">Certified</span>
+          </div>
+          <div class="kpi-value" id="kpi-par30-val">—</div>
+          <div class="kpi-owner">Credit & Lending</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Avg Credit Score (Approved)</span>
+            <span class="kpi-badge exploratory">Exploratory</span>
+          </div>
+          <div class="kpi-value" id="kpi-score-val">—</div>
+          <div class="kpi-owner">Credit & Lending</div>
+        </div>
+      </div>
+
+      <!-- Credit Charts Row 1 -->
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Approval Rate by Product</h3>
+          </div>
+          <div class="chart-body"><canvas id="chart-approval-product"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Portfolio by Product Type</h3>
+          </div>
+          <div class="chart-body"><canvas id="chart-portfolio-product"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Avg Credit Score: Approved vs Rejected</h3>
+          </div>
+          <div class="chart-body"><canvas id="chart-credit-score"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Credit Charts Row 2 -->
+      <div class="chart-grid">
+        <div class="chart-card chart-wide">
+          <div class="chart-header">
+            <h3>Days Past Due (DPD) Distribution</h3>
+            <span class="chart-badge">Risk Indicator</span>
+          </div>
+          <div class="chart-body"><canvas id="chart-dpd"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Monthly Disbursement Trend</h3>
+          </div>
+          <div class="chart-body"><canvas id="chart-disbursement-trend"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== METRIC CONFLICT RESOLUTION ===== -->
+    <section class="view" id="view-conflict">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Metric Conflict Resolution</h1>
+          <p class="view-subtitle">Same metric, three definitions — with a certified, reconciled definition</p>
+        </div>
+      </div>
+
+      <div class="conflict-intro">
+        <div class="conflict-intro-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>
+        </div>
+        <div>
+          <h3>The Problem</h3>
+          <p>Three domain teams each report a different number for "Active Customers" because they define the term differently. The table below shows all three definitions side by side, with the <strong>certified definition</strong> clearly marked. The certified definition is the one used in all executive dashboards.</p>
+        </div>
+      </div>
+
+      <!-- Three-column comparison -->
+      <div class="conflict-grid" id="conflict-grid"></div>
+
+      <!-- Reconciliation -->
+      <div class="conflict-reconciliation" id="conflict-reconciliation"></div>
+
+      <!-- Trend chart -->
+      <div class="chart-card chart-full">
+        <div class="chart-header">
+          <h3>"Active Customers" — Three Definitions Over Time</h3>
+          <span class="chart-badge">12-month trend</span>
+        </div>
+        <div class="chart-body"><canvas id="chart-conflict-trend"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ===== KPI DICTIONARY ===== -->
+    <section class="view" id="view-dictionary">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">KPI Dictionary</h1>
+          <p class="view-subtitle">Certified and exploratory metric definitions across all domains</p>
+        </div>
+        <div class="header-actions">
+          <input type="text" class="search-input" id="kpi-search" placeholder="Search metrics..." />
+        </div>
+      </div>
+
+      <div class="filter-chips" id="filter-chips">
+        <button class="filter-chip active" data-filter="all">All Metrics</button>
+        <button class="filter-chip" data-filter="Certified">Certified</button>
+        <button class="filter-chip" data-filter="Exploratory">Exploratory</button>
+        <button class="filter-chip" data-filter="Credit & Lending">Credit & Lending</button>
+        <button class="filter-chip" data-filter="Finance">Finance</button>
+        <button class="filter-chip" data-filter="Product">Product</button>
+      </div>
+
+      <div class="table-container">
+        <table class="kpi-table" id="kpi-table"></table>
+      </div>
+
+      <div class="dict-legend">
+        <div class="legend-item">
+          <span class="legend-dot certified-dot"></span>
+          <span><strong>Certified</strong> — Approved by domain owner and BI team. Used in executive reporting.</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot exploratory-dot"></span>
+          <span><strong>Exploratory</strong> — Valid for domain-specific analysis. Not yet approved for cross-domain reporting.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SELF-SERVICE PORTAL ===== -->
+    <section class="view" id="view-self-service">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Self-Service Data Portal</h1>
+          <p class="view-subtitle">Available datasets, access procedures, and SLAs for domain analysts</p>
+        </div>
+      </div>
+
+      <!-- Datasets -->
+      <div class="ss-section">
+        <h2 class="ss-section-title">Available Datasets</h2>
+        <div class="dataset-grid" id="dataset-grid"></div>
+      </div>
+
+      <!-- SLA & Access -->
+      <div class="ss-grid">
+        <div class="ss-card">
+          <h3>Requesting Data Access</h3>
+          <ol class="ss-list" id="access-steps"></ol>
+        </div>
+        <div class="ss-card">
+          <h3>Service Level Agreements</h3>
+          <div class="sla-list" id="sla-list"></div>
+        </div>
+      </div>
+
+      <!-- Onboarding -->
+      <div class="ss-card ss-onboarding">
+        <h3>New to the Data Platform?</h3>
+        <div class="onboarding-steps">
+          <div class="onboard-step">
+            <div class="onboard-num">1</div>
+            <div><strong>Join the Data Slack channel</strong> — #data-platform for questions and support.</div>
+          </div>
+          <div class="onboard-step">
+            <div class="onboard-num">2</div>
+            <div><strong>Review the KPI Dictionary</strong> — understand which metrics are certified vs exploratory before building reports.</div>
+          </div>
+          <div class="onboard-step">
+            <div class="onboard-num">3</div>
+            <div><strong>Request dataset access</strong> — submit a JIRA ticket in the DAP project for each dataset you need.</div>
+          </div>
+          <div class="onboard-step">
+            <div class="onboard-num">4</div>
+            <div><strong>Build with certified definitions</strong> — always use the formula from the KPI Dictionary. If you need a new definition, request certification.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
