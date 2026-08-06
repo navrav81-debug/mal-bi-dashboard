@@ -82,9 +82,9 @@ Shows "Active Customers" defined three ways side by side:
 
 | Definition | Owner | Formula | Status |
 |-----------|-------|---------|--------|
-| **Product** | Product Team | Customers with ≥1 successful transaction (any type) in last 30 days | **Certified** |
-| Finance | Finance Team | Customers with revenue-generating activity in last 30 days | Exploratory |
-| Credit | Credit & Lending | Customers with active loan OR credit application in last 30 days | Exploratory |
+| **Product** | Product Team | Customers with ≥1 successful transaction (any type) in reporting month | **Certified** |
+| Finance | Finance Team | Customers with revenue-generating activity in reporting month | Exploratory |
+| Credit | Credit & Lending | Customers with active loan OR credit application in reporting month | Exploratory |
 
 **Why Product's definition is certified**: It captures the broadest engagement signal (any successful transaction) and aligns with the company-wide North Star metric. Finance and Credit definitions are valid for domain-specific analysis but are narrower — they exclude engaged customers who don't generate direct revenue or hold credit products.
 

@@ -326,8 +326,9 @@ for i in range(12):
     active_credit_custs.update(a["customer_id"] for a in month_apps)
     active_credit = len(active_credit_custs)
     
-    # Credit metrics
-    approval_rate = round(len(month_approved) / len(month_apps) * 100, 1) if month_apps else 0
+    # Credit metrics — approval rate uses decided apps only (approved + rejected)
+    month_decided = [a for a in month_apps if a["status"] in ("approved", "rejected")]
+    approval_rate = round(len(month_approved) / len(month_decided) * 100, 1) if month_decided else 0
     total_disbursements = round(sum(l["principal"] for l in month_loans), 2)
     
     # Portfolio metrics (cumulative active loans up to month_end)
@@ -350,7 +351,7 @@ for i in range(12):
     payment_success_rate = round(len(month_payments) / len(all_month_pmts) * 100, 1) if all_month_pmts else 100
     
     # Savings
-    active_savings = [s for s in savings if datetime.strptime(s["open_date"], "%Y-%m-%d") <= month_end and s["status"] != "closed"]
+    active_savings = [s for s in savings if datetime.strptime(s["open_date"], "%Y-%m-%d") <= month_end and s["status"] == "active"]
     savings_aum = round(sum(s["current_balance"] for s in active_savings), 2)
     
     # Other metrics
@@ -401,8 +402,8 @@ kpi_dictionary = [
         "metric_id": "KPI-001",
         "metric_name": "Active Customers (Product)",
         "domain_owner": "Product",
-        "business_definition": "Distinct customers with at least 1 successful transaction (any type) in the trailing 30-day period.",
-        "formula": "COUNT DISTINCT(customer_id) WHERE txn_status = 'success' AND txn_date within last 30 days",
+        "business_definition": "Distinct customers with at least 1 successful transaction (any type) in the reporting month.",
+        "formula": "COUNT DISTINCT(customer_id) WHERE txn_status = 'success' AND txn_date within reporting month",
         "data_source": "transactions (warehouse.mart.fact_transactions)",
         "refresh_cadence": "Daily (06:00 UTC)",
         "status": "Certified"
@@ -411,8 +412,8 @@ kpi_dictionary = [
         "metric_id": "KPI-002",
         "metric_name": "Active Customers (Finance)",
         "domain_owner": "Finance",
-        "business_definition": "Distinct customers with revenue-generating activity (interest payment, fee, or loan repayment) in the trailing 30-day period.",
-        "formula": "COUNT DISTINCT(customer_id) WHERE txn_status = 'success' AND category IN ('Loan Repayment', 'Bill Pay') AND txn_date within last 30 days",
+        "business_definition": "Distinct customers with revenue-generating activity (interest payment, fee, or loan repayment) in the reporting month.",
+        "formula": "COUNT DISTINCT(customer_id) WHERE txn_status = 'success' AND category IN ('Loan Repayment', 'Bill Pay') AND txn_date within reporting month",
         "data_source": "transactions (warehouse.mart.fact_transactions)",
         "refresh_cadence": "Daily (06:00 UTC)",
         "status": "Exploratory"
@@ -421,8 +422,8 @@ kpi_dictionary = [
         "metric_id": "KPI-003",
         "metric_name": "Active Customers (Credit)",
         "domain_owner": "Credit & Lending",
-        "business_definition": "Distinct customers with an active loan (not closed) OR a credit application submitted in the trailing 30-day period.",
-        "formula": "COUNT DISTINCT(customer_id) WHERE loan_status IN ('active','delinquent') OR app_date within last 30 days",
+        "business_definition": "Distinct customers with an active loan (not closed) OR a credit application submitted in the reporting month.",
+        "formula": "COUNT DISTINCT(customer_id) WHERE loan_status IN ('active','delinquent') OR app_date within reporting month",
         "data_source": "loans, credit_applications (warehouse.mart)",
         "refresh_cadence": "Daily (06:00 UTC)",
         "status": "Exploratory"
@@ -441,7 +442,7 @@ kpi_dictionary = [
         "metric_id": "KPI-005",
         "metric_name": "Gross Loan Portfolio",
         "domain_owner": "Credit & Lending",
-        "business_definition": "Total outstanding principal balance across all active and delinquent loans.",
+        "business_definition": "Total outstanding principal balance across all active, delinquent, and defaulted loans.",
         "formula": "SUM(outstanding_balance) WHERE loan_status IN ('active','delinquent','defaulted')",
         "data_source": "loans (warehouse.mart.fact_loans)",
         "refresh_cadence": "Daily (06:00 UTC)",
@@ -650,12 +651,13 @@ for l in loans:
         p = l["product_type"]
         portfolio_by_product[p] = portfolio_by_product.get(p, 0) + l["outstanding_balance"]
 
-# Approval rate by product
+# Approval rate by product — uses decided apps only (approved + rejected)
 approval_by_product = {}
 for p in CREDIT_PRODUCTS:
     p_apps = [a for a in credit_apps if a["product_type"] == p]
+    p_decided = [a for a in p_apps if a["status"] in ("approved", "rejected")]
     p_approved = [a for a in p_apps if a["status"] == "approved"]
-    approval_by_product[p] = round(len(p_approved) / len(p_apps) * 100, 1) if p_apps else 0
+    approval_by_product[p] = round(len(p_approved) / len(p_decided) * 100, 1) if p_decided else 0
 
 # Avg credit score: approved vs rejected
 avg_score_approved = round(sum(a["credit_score"] for a in credit_apps if a["status"] == "approved") / len([a for a in credit_apps if a["status"] == "approved"]), 1)
@@ -730,19 +732,19 @@ dashboard_data = {
     "metric_conflict": {
         "product": {
             "count": latest_month["active_customers_product"],
-            "definition": "Customers with at least 1 successful transaction (any type) in the last 30 days",
+            "definition": "Customers with at least 1 successful transaction (any type) in the reporting month",
             "owner": "Product Team",
             "status": "Certified"
         },
         "finance": {
             "count": latest_month["active_customers_finance"],
-            "definition": "Customers with revenue-generating activity (interest payment, fee, or loan repayment) in the last 30 days",
+            "definition": "Customers with revenue-generating activity (interest payment, fee, or loan repayment) in the reporting month",
             "owner": "Finance Team",
             "status": "Exploratory"
         },
         "credit": {
             "count": latest_month["active_customers_credit"],
-            "definition": "Customers with an active loan OR a credit application submitted in the last 30 days",
+            "definition": "Customers with an active loan OR a credit application submitted in the reporting month",
             "owner": "Credit & Lending Team",
             "status": "Exploratory"
         },
