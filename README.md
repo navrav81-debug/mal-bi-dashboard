@@ -6,7 +6,7 @@ A working prototype of an enterprise BI foundation for **Mal**, a fintech launch
 
 The BI dashboard is deployed and publicly accessible (no login required):
 
-**Live Dashboard URL:** https://www.perplexity.ai/computer/a/mal-enterprise-bi-dashboard-NmLf_nx9T42R.xAKbBbuPA
+**Live Dashboard URL:** https://mal-bi-dashboard.pplx.app
 
 **GitHub Repository:** https://github.com/navrav81-debug/mal-bi-dashboard
 
